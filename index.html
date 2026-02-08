@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자기소개 포트폴리오</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #495670 #0a192f; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a192f; }
+    ::-webkit-scrollbar-thumb { background: #495670; border-radius: 4px; }
+
+    body {
+      font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+      background-color: #0a192f;
+      color: #8892b0;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: rgba(100, 255, 218, 0.15); color: #ccd6f6; }
+
+    /* ===== Mouse Gradient Spotlight ===== */
+    .mouse-gradient {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      transition: background 0.3s;
+    }
+
+    /* ===== Layout ===== */
+    .layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== Left Header (Fixed) ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      width: 48%;
+      max-width: 520px;
+      height: 100vh;
+      padding: 96px 48px 96px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .header-top {}
+    .header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #ccd6f6;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .header h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #ccd6f6;
+      margin-bottom: 20px;
+      letter-spacing: -0.3px;
+    }
+    .header .intro {
+      font-size: 1rem;
+      color: #8892b0;
+      max-width: 340px;
+      line-height: 1.6;
+    }
+
+    /* ===== Navigation ===== */
+    .nav { margin-top: 56px; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0;
+      text-decoration: none;
+      color: #8892b0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: all 0.3s;
+      group: true;
+    }
+    .nav-item .nav-line {
+      width: 32px;
+      height: 1px;
+      background: #8892b0;
+      transition: all 0.3s;
+    }
+    .nav-item:hover, .nav-item.active {
+      color: #ccd6f6;
+    }
+    .nav-item:hover .nav-line, .nav-item.active .nav-line {
+      width: 64px;
+      background: #ccd6f6;
+    }
+
+    /* ===== Social Links ===== */
+    .socials {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .socials a {
+      color: #8892b0;
+      transition: color 0.3s, transform 0.3s;
+      display: flex;
+      align-items: center;
+    }
+    .socials a:hover { color: #ccd6f6; transform: translateY(-3px); }
+    .socials a svg { width: 22px; height: 22px; fill: currentColor; }
+
+    /* ===== Main Content (Right) ===== */
+    .main {
+      flex: 1;
+      padding: 96px 0;
+      min-width: 0;
+    }
+
+    .section { margin-bottom: 120px; scroll-margin-top: 80px; }
+    .section:last-child { margin-bottom: 48px; }
+
+    /* ===== Section Label (Mobile) ===== */
+    .section-label {
+      display: none;
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(10, 25, 47, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 14px 0;
+      margin: 0 -24px 24px;
+      padding-left: 24px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ccd6f6;
+    }
+
+    /* ===== About Section ===== */
+    .about p {
+      margin-bottom: 16px;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    .about p a, .content-link {
+      color: #ccd6f6;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .about p a::after, .content-link::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: #64ffda;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s;
+    }
+    .about p a:hover, .content-link:hover { color: #64ffda; }
+    .about p a:hover::after, .content-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    .highlight { color: #ccd6f6; }
+
+    /* ===== Skill Tags ===== */
+    .skills-wrap { margin-top: 32px; }
+    .skills-list {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+    }
+    .skill-tag {
+      background: rgba(100, 255, 218, 0.1);
+      color: #64ffda;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* ===== Experience Cards ===== */
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+    .exp-card {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      padding: 24px;
+      border-radius: 8px;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      cursor: default;
+    }
+    .exp-card:hover {
+      background: rgba(100, 255, 218, 0.03);
+      box-shadow: inset 0 1px 0 0 rgba(100, 255, 218, 0.05);
+    }
+    .exp-card:hover .exp-title { color: #64ffda; }
+
+    .exp-period {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding-top: 5px;
+      white-space: nowrap;
+    }
+    .exp-body {}
+    .exp-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ccd6f6;
+      margin-bottom: 8px;
+      line-height: 1.4;
+      transition: color 0.3s;
+    }
+    .exp-role {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #64ffda;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    .exp-desc {
+      font-size: 0.9rem;
+      color: #8892b0;
+      line-height: 1.7;
+      margin-bottom: 4px;
+    }
+    .exp-desc li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 6px;
+      list-style: none;
+    }
+    .exp-desc li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: #64ffda;
+      font-size: 0.85rem;
+    }
+
+    .exp-tags {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+    }
+    .exp-tag {
+      background: rgba(100, 255, 218, 0.1);
+      color: #64ffda;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    /* ===== Achievement Badge ===== */
+    .exp-achievements {
+      margin-top: 16px;
+      border-top: 1px solid rgba(100, 255, 218, 0.08);
+      padding-top: 16px;
+    }
+    .exp-achievements-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64ffda;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+    .achievement-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #ccd6f6;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+    .achievement-item::before {
+      content: '✦';
+      color: #64ffda;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* ===== About Me (자기소개서) ===== */
+    .story-card {
+      padding: 24px;
+      border-radius: 8px;
+      margin-bottom: 0;
+      transition: all 0.3s;
+    }
+    .story-card:hover {
+      background: rgba(100, 255, 218, 0.03);
+    }
+    .story-card p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      color: #8892b0;
+    }
+    .story-card p:last-child { margin-bottom: 0; }
+    .story-card strong { color: #ccd6f6; font-weight: 600; }
+
+    .quote-block {
+      border-left: 2px solid #64ffda;
+      padding: 16px 0 16px 24px;
+      margin: 32px 0;
+    }
+    .quote-block p {
+      font-size: 1.05rem !important;
+      color: #ccd6f6 !important;
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    /* ===== Values Section ===== */
+    .values-list { display: flex; flex-direction: column; gap: 0; }
+    .value-card {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 20px;
+      padding: 24px;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+    .value-card:hover {
+      background: rgba(100, 255, 218, 0.03);
+    }
+    .value-icon {
+      width: 56px; height: 56px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      background: rgba(100, 255, 218, 0.08);
+    }
+    .value-card h3 {
+      font-size: 1rem; font-weight: 600; color: #ccd6f6;
+      margin-bottom: 6px; transition: color 0.3s;
+    }
+    .value-card:hover h3 { color: #64ffda; }
+    .value-card p {
+      font-size: 0.9rem; color: #8892b0; line-height: 1.65;
+    }
+
+    /* ===== Stats Row ===== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 40px 0 0;
+      padding: 24px;
+      border-radius: 8px;
+      background: rgba(100, 255, 218, 0.03);
+      border: 1px solid rgba(100, 255, 218, 0.06);
+    }
+    .stat-box { text-align: center; }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #64ffda;
+      letter-spacing: -1px;
+    }
+    .stat-unit {
+      font-size: 0.85rem;
+      color: #64ffda;
+    }
+    .stat-desc {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      padding: 48px 24px;
+      font-size: 0.82rem;
+      color: #64748b;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .footer a {
+      color: #8892b0;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer a:hover { color: #64ffda; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+      .header { width: 42%; padding: 72px 24px 72px 0; }
+      .header h1 { font-size: 2.4rem; }
+    }
+
+    @media (max-width: 768px) {
+      .layout {
+        flex-direction: column;
+        padding: 0 24px;
+      }
+      .header {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        padding: 72px 0 24px;
+      }
+      .nav { display: none; }
+      .section-label { display: block; }
+      .main { padding-top: 0; }
+      .exp-card { grid-template-columns: 1fr; }
+      .exp-period { padding-top: 0; margin-bottom: 4px; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .header h1 { font-size: 2.2rem; }
+      .section { margin-bottom: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mouse Gradient -->
+  <div class="mouse-gradient" id="mouseGradient"></div>
+
+  <div class="layout">
+
+    <!-- ===== LEFT: Fixed Header ===== -->
+    <header class="header">
+      <div class="header-top">
+        <h1>정부지원사업<br>전문가</h1>
+        <h2>기획 · 운영 · 정산 PL</h2>
+        <p class="intro">문제를 발견하면 "어떻게 개선할까"를 먼저 생각합니다. 구조를 만들어 업무를 효율화하고, 오류를 최소화하는 데 보람을 느낍니다.</p>
+
+        <nav class="nav">
+          <a class="nav-item active" href="#about">
+            <span class="nav-line"></span> 소개
+          </a>
+          <a class="nav-item" href="#experience">
+            <span class="nav-line"></span> 경력
+          </a>
+          <a class="nav-item" href="#story">
+            <span class="nav-line"></span> 자기소개서
+          </a>
+          <a class="nav-item" href="#values">
+            <span class="nav-line"></span> 핵심 가치
+          </a>
+        </nav>
+      </div>
+
+      <div class="socials">
+        <a href="mailto:contact@example.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="#" aria-label="Document">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 15.01V17h2.01l5.97-5.97-2.01-2.01L8 15.01zm8.55-5.97l1.41-1.41c.2-.2.2-.51 0-.71l-1.3-1.3c-.2-.2-.51-.2-.71 0L14.54 7.04l2.01 2.01z"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- ===== RIGHT: Scrollable Main ===== -->
+    <main class="main" id="content">
+
+      <!-- ABOUT -->
+      <section class="section about" id="about">
+        <div class="section-label">소개</div>
+        <p>
+          저는 <span class="highlight">정부지원사업 기획·운영관리·정산</span>의 사업 전 주기를 직접 수행해 온 실무 전문가입니다.
+          6년 이상 온라인수출 공동물류사업을 PL로서 이끌며 정산체계 표준화, 자동화 시스템 구축, 대규모 정산 실무를 수행해왔습니다.
+        </p>
+        <p>
+          사업 초기부터 <span class="highlight">명확한 기준이 없던 환경</span>에서 사업 구조·업무절차·정산체계를 직접 구축했으며,
+          외주 개발사와 협업하여 정산시스템을 개발하고, 정산 항목별 검토기준 수립, 서류 양식 통일, 단계별 체크리스트를 도입했습니다.
+        </p>
+        <p>
+          참여기업, 물류사, <span class="highlight">글로벌 플랫폼(아마존 등)</span>, 공단 간 운영 조율 및 주요 창구 역할을 수행하며
+          다기관 협업 커뮤니케이션에 강점을 보유하고 있습니다. 현재는 <span class="highlight">수출바우처사업 테크서비스 부문</span>의 PL로서
+          신규사업 안정화 및 검수체계 설계를 수행하고 있습니다.
+        </p>
+
+        <div class="skills-wrap">
+          <div class="skills-list">
+            <span class="skill-tag">사업 기획</span>
+            <span class="skill-tag">정산 체계 설계</span>
+            <span class="skill-tag">운영 관리</span>
+            <span class="skill-tag">프로세스 표준화</span>
+            <span class="skill-tag">자동화 시스템 구축</span>
+            <span class="skill-tag">다기관 협업</span>
+            <span class="skill-tag">매뉴얼 제작</span>
+            <span class="skill-tag">데이터 기반 검증</span>
+            <span class="skill-tag">심의위원회 운영</span>
+            <span class="skill-tag">대규모 정산 실무</span>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div><span class="stat-num" data-target="6">0</span><span class="stat-unit">년</span></div>
+            <div class="stat-desc">연속 수행기관 선정</div>
+          </div>
+          <div class="stat-box">
+            <div><span class="stat-num" data-target="5000">0</span><span class="stat-unit">건+</span></div>
+            <div class="stat-desc">연간 정산 처리</div>
+          </div>
+          <div class="stat-box">
+            <div><span class="stat-num" data-target="2000">0</span><span class="stat-unit">개사+</span></div>
+            <div class="stat-desc">연간 참여기업</div>
+          </div>
+          <div class="stat-box">
+            <div><span class="stat-num" data-target="450">0</span><span class="stat-unit">%</span></div>
+            <div class="stat-desc">사업 실적 성장률</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="section" id="experience">
+        <div class="section-label">경력</div>
+        <div class="exp-list">
+
+          <!-- Exp 1 -->
+          <div class="exp-card">
+            <div class="exp-period">2019 — 2024</div>
+            <div class="exp-body">
+              <div class="exp-title">온라인수출 공동물류사업 운영</div>
+              <div class="exp-role">Project Leader (PL)</div>
+              <ul class="exp-desc">
+                <li>사업 초기 단계에서 사업 구조·업무절차·정산체계를 직접 구축하고, 외주 개발사와 협업하여 공동물류 정산시스템을 개발</li>
+                <li>매년 2,000개사 이상, 약 5,000건의 정산서류 검토 및 지원금 집행</li>
+                <li>모집·평가·정산 전 과정 직접 수행, 참여기업 DB 구축 및 이력 기반 통합 관리 체계 구축</li>
+                <li>물류사 및 플랫폼 담당자와 협의하여 비용 청구 구조·항목명·증빙방식 통합 정산 기준 마련</li>
+                <li>정산 자동화 검토체계 도입으로 연간 처리량 1천건 → 5천건 이상으로 확대</li>
+                <li>플랫폼·물류사별 정산 매뉴얼 제작 및 참여기업 대상 자료 제출 가이드·FAQ 제작·배포</li>
+              </ul>
+              <div class="exp-achievements">
+                <div class="exp-achievements-title">주요 성과</div>
+                <div class="achievement-item">사업 실적 4.5배 증가 (889,080건 → 3,958,644건)</div>
+                <div class="achievement-item">6년 연속 수행기관 선정, 2024년 사업 실적 최고치 달성</div>
+                <div class="achievement-item">지급 지연 및 오류 없이 전 건 정상 집행 유지</div>
+                <div class="achievement-item">공단으로부터 우수 평가 수령</div>
+              </div>
+              <div class="exp-tags">
+                <span class="exp-tag">사업 기획</span>
+                <span class="exp-tag">정산 체계 구축</span>
+                <span class="exp-tag">시스템 개발 협업</span>
+                <span class="exp-tag">자동화</span>
+                <span class="exp-tag">대외 협력</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exp 2 -->
+          <div class="exp-card">
+            <div class="exp-period">2020 — 2021</div>
+            <div class="exp-body">
+              <div class="exp-title">코로나19 항공운임보전사업 병행 운영</div>
+              <div class="exp-role">긴급 사업 기획 및 운영</div>
+              <ul class="exp-desc">
+                <li>코로나19로 인한 항공운임 급등 대응을 위해 신규 사업 긴급 신설</li>
+                <li>공동물류사업과 병행하며 기획·정산체계 설계·운영관리 수행</li>
+                <li>기존 정산시스템을 확장하여 항공운임 항목 추가 및 검증 프로세스 신규 설계</li>
+                <li>검토 항목 단순화 및 자동화 체크리스트 도입, 단기간 내 대량 서류 검토 체계 구축</li>
+                <li>회계법인 대상 업무 안내·문의 대응 및 실무 협조 지원</li>
+              </ul>
+              <div class="exp-achievements">
+                <div class="exp-achievements-title">주요 성과</div>
+                <div class="achievement-item">2020년 2,408개사 약 10,000건, 2021년 1,831개사 약 7,800건 검토 완료</div>
+                <div class="achievement-item">정산오류·지급지연 없이 단기간 내 대규모 정산 완료</div>
+                <div class="achievement-item">일정 준수율 100% 달성</div>
+                <div class="achievement-item">성과 인정으로 2021년 해상운임 지원까지 확대 운영</div>
+              </div>
+              <div class="exp-tags">
+                <span class="exp-tag">긴급 사업 신설</span>
+                <span class="exp-tag">대량 정산 처리</span>
+                <span class="exp-tag">시스템 확장</span>
+                <span class="exp-tag">회계법인 협업</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exp 3 -->
+          <div class="exp-card">
+            <div class="exp-period">2025 — 현재</div>
+            <div class="exp-body">
+              <div class="exp-title">수출바우처사업 테크서비스 부문</div>
+              <div class="exp-role">Project Leader (PL)</div>
+              <ul class="exp-desc">
+                <li>신규 부문 신설에 따라 운영기준, 정산 프로세스, 가이드라인 수립</li>
+                <li>테크서비스 유형별 지원항목 정의 및 검수 기준 마련, 단계별 검토 절차 구축</li>
+                <li>참여기업 정산 서류 및 결과물 검수, 정산자료 타당성·증빙 적정성 검토</li>
+                <li>전문가 심의위원회 운영 실무 담당 (심의자료 작성, 의견 취합, 결과보고)</li>
+                <li>정산 검수 결과 DB 구축 및 내부 보고서 자동화 체계 마련</li>
+              </ul>
+              <div class="exp-achievements">
+                <div class="exp-achievements-title">주요 성과</div>
+                <div class="achievement-item">테크서비스 신규사업 운영기준 및 검수체계 수립</div>
+                <div class="achievement-item">심의 절차 표준화로 사업 투명성 강화</div>
+                <div class="achievement-item">초년도 안정적 정착 및 차년도 사업 확장 기반 마련</div>
+              </div>
+              <div class="exp-tags">
+                <span class="exp-tag">신규 사업 기획</span>
+                <span class="exp-tag">검수 체계 설계</span>
+                <span class="exp-tag">심의위원회</span>
+                <span class="exp-tag">데이터 관리</span>
+                <span class="exp-tag">보고 자동화</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exp 4 -->
+          <div class="exp-card">
+            <div class="exp-period">기타 경력</div>
+            <div class="exp-body">
+              <div class="exp-title">기타 정부지원사업 수행</div>
+              <div class="exp-role">평가·검증·행사 운영</div>
+              <ul class="exp-desc">
+                <li>정부 수출지원사업 참여기업 평가 및 결과 검증 업무 수행</li>
+                <li>사업설명회·수출 전시회·글로벌 이커머스 포럼 등 행사 운영 실무 지원</li>
+                <li>참여기업 모집 및 문의 응대, 현장 진행, 자료 취합 등 실무 전담</li>
+                <li>사업 변경사항 및 지원제도 안내자료 제작·배포 지원</li>
+              </ul>
+              <div class="exp-tags">
+                <span class="exp-tag">평가·검증</span>
+                <span class="exp-tag">행사 운영</span>
+                <span class="exp-tag">민원 관리</span>
+                <span class="exp-tag">홍보자료 제작</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- STORY (자기소개서) -->
+      <section class="section" id="story">
+        <div class="section-label">자기소개서</div>
+        <div class="story-card">
+
+          <div class="quote-block">
+            <p>문제를 발견하면 "어떻게 개선할까"를 먼저 생각하는 사람입니다.
+            더 나은 구조를 만들어 업무를 효율화하고, 오류를 최소화하는 데 보람을 느낍니다.</p>
+          </div>
+
+          <p>이런 방식으로 일하다 보니, 자연스럽게 일의 완성도를 높이는 데 집중하게 되었고,
+          그 과정에서 제가 가장 중요하게 생각하게 된 가치는 <strong>정확성, 일관성, 그리고 책임감</strong>입니다.
+          여러 기관과 기업이 함께하는 공공사업에서는 작은 착오 하나가 곧 신뢰의 문제로 이어집니다.
+          저는 대부분의 판단과 검토 과정에서 데이터를 근거로 삼고, 동일한 기준으로 업무를 수행해
+          일의 정확성과 일관성을 지켜왔습니다. 또한 문제의 원인을 남에게 돌리기보다, 구조를 점검하고
+          개선 방안을 찾는 방식으로 책임을 다해왔습니다.</p>
+
+          <p>공동물류사업 초창기에는 정산 시스템이 없어 인력 의존도가 높았고, 시간이 지날수록 업무량이
+          증가하면서 정산 누락이 발생하는 위기가 있었습니다. 저는 이를 단순히 개인의 실수로 보지 않고,
+          <strong>업무 구조 자체의 한계</strong>에서 비롯된 문제라고 판단했습니다. 전체 프로세스를 시각화하고,
+          단계별 체크리스트를 도입해 인력별 검토 수준을 표준화했습니다. 또한 항목별 오류 원인을 분류해
+          기준을 정비하고, 외주 개발사와 협업해 시스템화까지 반영했습니다. 그 결과, 이후에는 일정 지연이나
+          오류 없이 정산을 완료했고, 동일한 문제가 재발하지 않았습니다.</p>
+
+          <p>사업이 안정기에 접어들면서 새로운 변화가 찾아왔습니다. 글로벌 전자상거래 시장이 빠르게 확장되고
+          플랫폼 구조가 다양해지면서, 기존 체계만으로는 정산 검증이 점점 어려워졌습니다. 저는 각 플랫폼의
+          청구 구조를 전면적으로 분석하고, 플랫폼 담당자와 협의를 거쳐 비용 항목의 성격과 산출 방식을 파악하여
+          공단의 지원 기준에 맞게 재정리했습니다. 이 매뉴얼은 <strong>공단 검토 후 공식 기준으로 채택</strong>되었으며,
+          신규 플랫폼이 추가될 때마다 동일한 틀로 신속히 대응할 수 있는 구조가 마련되었습니다.</p>
+
+          <p>그 결과, 마지막 연도에는 연간 약 <strong>5,000건 이상의 정산 검토</strong>도 안정적으로 처리하며
+          지급 오류나 지연 없이 사업을 완수했습니다. 2024년에는 <strong>역대 최고 수준의 실적을 달성</strong>했고,
+          공단으로부터 높은 평가를 받았습니다. 이 과정을 통해 저는 단순히 현장의 문제만 해결하는 데서 그치지 않고,
+          지속적인 변화 속에서도 기준을 새로 세우며 운영 체계를 완성해 나가는 사람으로 성장했습니다.</p>
+
+          <div class="quote-block">
+            <p>변화 앞에서 물러서지 않고 문제를 구조적으로 파악하고 해결책을 찾아왔습니다.
+            기준과 관리 체계만 명확히 갖추면 운영의 신뢰성과 효율성은 자연히 따라온다는 확신을 얻었습니다.</p>
+          </div>
+
+          <p>앞으로도 데이터와 기준을 중심으로 문제를 구조적으로 해결하고, 변화 속에서도
+          <strong>일관된 기준과 책임감</strong>으로 신뢰할 수 있는 결과를 만들어가는 전문 인력으로 성장하겠습니다.</p>
+        </div>
+      </section>
+
+      <!-- VALUES -->
+      <section class="section" id="values">
+        <div class="section-label">핵심 가치</div>
+        <div class="values-list">
+          <div class="value-card">
+            <div class="value-icon">&#127919;</div>
+            <div>
+              <h3>정확성</h3>
+              <p>데이터를 근거로 판단하고, 작은 오차도 놓치지 않는 꼼꼼한 검토로 신뢰할 수 있는 결과를 만듭니다. 공공사업에서 작은 착오는 곧 신뢰의 문제로 이어지기에, 항상 데이터 기반의 정확한 검증을 최우선으로 합니다.</p>
+            </div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">&#128218;</div>
+            <div>
+              <h3>일관성</h3>
+              <p>동일한 기준과 원칙을 적용해 누가, 언제 수행하더라도 동일한 품질의 결과를 보장합니다. 표준화된 프로세스와 체크리스트를 통해 업무의 일관성을 유지하고, 조직 전체의 업무 수준을 끌어올립니다.</p>
+            </div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">&#128170;</div>
+            <div>
+              <h3>책임감</h3>
+              <p>문제의 원인을 남에게 돌리기보다 구조를 점검하고 개선 방안을 찾는 방식으로 책임을 다합니다. 열정있게 맡은 일을 주도적으로 이끌고, 새로운 환경에서도 두려움보다 도전으로 접근합니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>&copy; 2025 Portfolio. All rights reserved.</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    // ===== Mouse Gradient Spotlight =====
+    const gradient = document.getElementById('mouseGradient');
+    document.addEventListener('mousemove', (e) => {
+      gradient.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(29, 78, 216, 0.07), transparent 80%)`;
+    });
+
+    // ===== Active Nav on Scroll =====
+    const sections = document.querySelectorAll('.section');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    function updateActiveNav() {
+      const scrollY = window.scrollY + window.innerHeight / 3;
+
+      let currentId = '';
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        if (scrollY >= top && scrollY < top + height) {
+          currentId = section.id;
+        }
+      });
+
+      navItems.forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === `#${currentId}`);
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav);
+    updateActiveNav();
+
+    // ===== Counter Animation =====
+    function animateCounters() {
+      document.querySelectorAll('.stat-num').forEach(counter => {
+        const target = parseInt(counter.dataset.target);
+        const duration = 1800;
+        const start = performance.now();
+
+        function update(now) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          // easeOutExpo
+          const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+          const current = Math.round(target * eased);
+          counter.textContent = current.toLocaleString();
+          if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+      });
+    }
+
+    const statsRow = document.querySelector('.stats-row');
+    let statsAnimated = false;
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !statsAnimated) {
+          statsAnimated = true;
+          animateCounters();
+        }
+      });
+    }, { threshold: 0.3 });
+    statsObserver.observe(statsRow);
+
+    // ===== Fade-in on scroll =====
+    const fadeElements = document.querySelectorAll('.exp-card, .value-card, .story-card, .quote-block');
+    fadeElements.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    });
+
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    fadeElements.forEach(el => fadeObserver.observe(el));
+  </script>
+
+</body>
+</html>
